@@ -1,0 +1,99 @@
+University Super Shop
+MySQL Community Server 8.0.46 on Windows
+
+Repetition 1
+rows_in_fixture	products_in_fixture
+100000	100
+baseline_matches	indexed_matches
+6	6
+scenario
+Baseline index excluded
+EXPLAIN
+-> Sort: benchmark_stock_batches.expiry_date  (cost=10346 rows=100567) (actual time=33.6..33.6 rows=6 loops=1)
+    -> Filter: ((benchmark_stock_batches.product_id = 42) and (benchmark_stock_batches.expiry_date >= DATE'2025-06-01') and (benchmark_stock_batches.expiry_date < DATE'2025-06-08') and (benchmark_stock_batches.qty_available > 0))  (cost=10346 rows=100567) (actual time=4.93..33.6 rows=6 loops=1)
+        -> Table scan on benchmark_stock_batches  (cost=10346 rows=100567) (actual time=1.02..28 rows=100000 loops=1)
+
+scenario
+Composite index allowed
+EXPLAIN
+-> Filter: (benchmark_stock_batches.qty_available > 0)  (cost=9.41 rows=2.33) (actual time=0.0413..0.0443 rows=6 loops=1)
+    -> Index range scan on benchmark_stock_batches using ix_batch_product_expiry over (product_id = 42 AND '2025-06-01' <= expiry_date < '2025-06-08'), with index condition: ((benchmark_stock_batches.product_id = 42) and (benchmark_stock_batches.expiry_date >= DATE'2025-06-01') and (benchmark_stock_batches.expiry_date < DATE'2025-06-08'))  (cost=9.41 rows=7) (actual time=0.0406..0.0432 rows=7 loops=1)
+
+Repetition 2
+rows_in_fixture	products_in_fixture
+100000	100
+baseline_matches	indexed_matches
+6	6
+scenario
+Baseline index excluded
+EXPLAIN
+-> Sort: benchmark_stock_batches.expiry_date  (cost=10334 rows=100445) (actual time=36.4..36.4 rows=6 loops=1)
+    -> Filter: ((benchmark_stock_batches.product_id = 42) and (benchmark_stock_batches.expiry_date >= DATE'2025-06-01') and (benchmark_stock_batches.expiry_date < DATE'2025-06-08') and (benchmark_stock_batches.qty_available > 0))  (cost=10334 rows=100445) (actual time=6.94..36.3 rows=6 loops=1)
+        -> Table scan on benchmark_stock_batches  (cost=10334 rows=100445) (actual time=1.36..30.6 rows=100000 loops=1)
+
+scenario
+Composite index allowed
+EXPLAIN
+-> Filter: (benchmark_stock_batches.qty_available > 0)  (cost=9.41 rows=2.33) (actual time=0.0355..0.0383 rows=6 loops=1)
+    -> Index range scan on benchmark_stock_batches using ix_batch_product_expiry over (product_id = 42 AND '2025-06-01' <= expiry_date < '2025-06-08'), with index condition: ((benchmark_stock_batches.product_id = 42) and (benchmark_stock_batches.expiry_date >= DATE'2025-06-01') and (benchmark_stock_batches.expiry_date < DATE'2025-06-08'))  (cost=9.41 rows=7) (actual time=0.0347..0.0371 rows=7 loops=1)
+
+Repetition 3
+rows_in_fixture	products_in_fixture
+100000	100
+baseline_matches	indexed_matches
+6	6
+scenario
+Baseline index excluded
+EXPLAIN
+-> Sort: benchmark_stock_batches.expiry_date  (cost=10315 rows=100257) (actual time=36.8..36.8 rows=6 loops=1)
+    -> Filter: ((benchmark_stock_batches.product_id = 42) and (benchmark_stock_batches.expiry_date >= DATE'2025-06-01') and (benchmark_stock_batches.expiry_date < DATE'2025-06-08') and (benchmark_stock_batches.qty_available > 0))  (cost=10315 rows=100257) (actual time=6.45..36.8 rows=6 loops=1)
+        -> Table scan on benchmark_stock_batches  (cost=10315 rows=100257) (actual time=1.09..30.9 rows=100000 loops=1)
+
+scenario
+Composite index allowed
+EXPLAIN
+-> Filter: (benchmark_stock_batches.qty_available > 0)  (cost=9.41 rows=2.33) (actual time=0.0542..0.0583 rows=6 loops=1)
+    -> Index range scan on benchmark_stock_batches using ix_batch_product_expiry over (product_id = 42 AND '2025-06-01' <= expiry_date < '2025-06-08'), with index condition: ((benchmark_stock_batches.product_id = 42) and (benchmark_stock_batches.expiry_date >= DATE'2025-06-01') and (benchmark_stock_batches.expiry_date < DATE'2025-06-08'))  (cost=9.41 rows=7) (actual time=0.0532..0.0563 rows=7 loops=1)
+
+Repetition 4
+rows_in_fixture	products_in_fixture
+100000	100
+baseline_matches	indexed_matches
+6	6
+scenario
+Baseline index excluded
+EXPLAIN
+-> Sort: benchmark_stock_batches.expiry_date  (cost=10327 rows=100377) (actual time=36.1..36.1 rows=6 loops=1)
+    -> Filter: ((benchmark_stock_batches.product_id = 42) and (benchmark_stock_batches.expiry_date >= DATE'2025-06-01') and (benchmark_stock_batches.expiry_date < DATE'2025-06-08') and (benchmark_stock_batches.qty_available > 0))  (cost=10327 rows=100377) (actual time=6.15..36 rows=6 loops=1)
+        -> Table scan on benchmark_stock_batches  (cost=10327 rows=100377) (actual time=1.31..30.3 rows=100000 loops=1)
+
+scenario
+Composite index allowed
+EXPLAIN
+-> Filter: (benchmark_stock_batches.qty_available > 0)  (cost=9.41 rows=2.33) (actual time=0.0568..0.0618 rows=6 loops=1)
+    -> Index range scan on benchmark_stock_batches using ix_batch_product_expiry over (product_id = 42 AND '2025-06-01' <= expiry_date < '2025-06-08'), with index condition: ((benchmark_stock_batches.product_id = 42) and (benchmark_stock_batches.expiry_date >= DATE'2025-06-01') and (benchmark_stock_batches.expiry_date < DATE'2025-06-08'))  (cost=9.41 rows=7) (actual time=0.0557..0.0596 rows=7 loops=1)
+
+Repetition 5
+rows_in_fixture	products_in_fixture
+100000	100
+baseline_matches	indexed_matches
+6	6
+scenario
+Baseline index excluded
+EXPLAIN
+-> Sort: benchmark_stock_batches.expiry_date  (cost=10331 rows=100421) (actual time=34..34 rows=6 loops=1)
+    -> Filter: ((benchmark_stock_batches.product_id = 42) and (benchmark_stock_batches.expiry_date >= DATE'2025-06-01') and (benchmark_stock_batches.expiry_date < DATE'2025-06-08') and (benchmark_stock_batches.qty_available > 0))  (cost=10331 rows=100421) (actual time=5.94..34 rows=6 loops=1)
+        -> Table scan on benchmark_stock_batches  (cost=10331 rows=100421) (actual time=1.38..28.7 rows=100000 loops=1)
+
+scenario
+Composite index allowed
+EXPLAIN
+-> Filter: (benchmark_stock_batches.qty_available > 0)  (cost=9.41 rows=2.33) (actual time=0.0666..0.0722 rows=6 loops=1)
+    -> Index range scan on benchmark_stock_batches using ix_batch_product_expiry over (product_id = 42 AND '2025-06-01' <= expiry_date < '2025-06-08'), with index condition: ((benchmark_stock_batches.product_id = 42) and (benchmark_stock_batches.expiry_date >= DATE'2025-06-01') and (benchmark_stock_batches.expiry_date < DATE'2025-06-08'))  (cost=9.41 rows=7) (actual time=0.0653..0.0699 rows=7 loops=1)
+
+Operational checks
+PASS: FEFO allocation, expired stock excluded, returns and daily totals
+PASS: second product failure rolled back receipt and both milk batch changes
+PASS: cumulative over-return and duplicate refund reference rejected
+PASS: invalid cart and duplicate receipt rejected
+PASS: two client connections competing for seven remaining pens committed exactly one receipt

@@ -1,0 +1,39 @@
+UNIVERSITY SUPER SHOP INVENTORY AND SALES MANAGEMENT SYSTEM
+Database Fundamentals & Systems Course Project
+
+FILES
+University_Super_Shop_Course_Report.docx   Editable course report
+university_super_shop.sql                  MySQL schema, procedures, views and synthetic seed data
+demo.sql                                  Purchase-to-sale-and-return demonstration
+performance.sql                           Repeatable EXPLAIN ANALYZE experiment
+MySQL_Verification_Results.txt              Observed MySQL 8.0.46 results
+Super_Shop_ERD.png                         Entity relationship diagram
+
+RUN IN MYSQL WORKBENCH
+1. Connect to MySQL 8.0.18 or newer with privileges to create a schema,
+   tables, views and routines. Use a fresh schema named university_super_shop.
+2. Open university_super_shop.sql. Run the complete script, including the
+   DELIMITER lines and the synthetic seed calls. Do this once.
+3. Open demo.sql and run it once. The receipt uses five units from
+   MILK-SOON and two from MILK-LATER, and one pen. Two refunds reduce
+   daily net activity from 44.00 to 32.00. Only one milk unit is restocked.
+4. Open performance.sql and run it in a single connection. It creates a
+   temporary fixture and compares a scan with an index range scan.
+   Both plans should return six rows. Timings vary by machine and run.
+
+COMMAND LINE EQUIVALENT
+mysql -u YOUR_USER -p < university_super_shop.sql
+mysql -u YOUR_USER -p < demo.sql
+mysql -u YOUR_USER -p < performance.sql
+These redirections work from Windows Command Prompt. For PowerShell,
+open the scripts in MySQL Workbench or use the mysql client SOURCE command.
+
+The database procedures manage their own transactions. Call them at the
+top level and use a consistent session time zone for all store clients.
+The data represents a synthetic university shop and uses one monetary unit.
+
+BEFORE SUBMISSION
+Fill in the editable name, student ID, school, major and submission date
+fields on the report's cover and the name and school on the abstract page.
+The teacher's format uses Times New Roman and 1.25 line spacing. Submit the
+report together with university_super_shop.sql as the electronic database file.

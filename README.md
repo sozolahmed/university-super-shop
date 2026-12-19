@@ -54,4 +54,11 @@ The supplied performance evidence compares a table scan with a composite product
 
 ## Course report
 
-Download the DOCX to view the full report and screenshots. Its editable school, major, name, student ID and submission date fields should be completed before submitting it to the teacher.
+Download the DOCX to view **University Super Shop Inventory and Sales Management System**, including the full report and screenshots.
+
+- **Group leader:** ISLAM MD THOHIDUL
+- **Member:** CHOWDHURY MD ZARIF HASAN
+- **Major:** CST
+- **University:** Nanjing University of Information Science and Technology
+
+Both student IDs are included on the report cover. The submission date remains blank for completion before submission.

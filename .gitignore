@@ -4,3 +4,8 @@ Desktop.ini
 *.tmp
 .env
 .env.*
+.v2_test_account.json
+__pycache__/
+*.pyc
+.venv/
+shop-test-deps/

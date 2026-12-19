@@ -13,7 +13,7 @@ A MySQL inventory and sales management database for a university super shop, sub
 - InnoDB transactions, foreign keys and validation checks
 - A repeatable index comparison using `EXPLAIN ANALYZE`
 
-This is a database course project using synthetic demonstration data. MySQL Workbench or the MySQL client provides the interface; a separate checkout application is not included.
+This is a database course project using synthetic demonstration data. V2 adds a local Python and MySQL dashboard with checkout, receipts, returns, disposal, stock corrections, gross profit, reorder suggestions and a stock movement ledger. See [V2 setup and verification](V2_SETUP.md) before installing the additive database upgrade. Genuine V2 screenshots use an isolated test database.
 
 ## Repository contents
 
@@ -45,7 +45,7 @@ Requires MySQL **8.0.18 or newer** and permission to create a database, tables, 
 3. Open `demo.sql` and run it once. This modifies the synthetic demonstration records.
 4. Open `performance.sql` and execute it in a single connection to compare the two access paths.
 
-The scripts do not create database accounts and do not require publishing a database password.
+The base scripts do not create database accounts. V2 creates application roles; the DBA provisions private operator accounts separately. Never publish database passwords.
 
 ## Demonstration and recorded results
 
@@ -65,3 +65,21 @@ Download the DOCX to view **University Super Shop Inventory and Sales Management
 Both student IDs are included on the report cover. The submission date remains blank for completion before submission.
 
 The report cover includes the repository link: https://github.com/sozolahmed/university-super-shop. The PDF is suitable for printing or electronic submission.
+
+
+## V2 additions
+
+| File | Purpose |
+| --- | --- |
+| [upgrade_v2.sql](upgrade_v2.sql) | Additive V2 schema migration and restricted native MySQL roles |
+| [app.py](app.py) and [index.html](index.html) | Local dashboard, checkout and stock operations |
+| [requirements.txt](requirements.txt) | Pinned Python dependency |
+| [V2_SETUP.md](V2_SETUP.md) | Installation, account setup, calculations and limitations |
+| [test_v2.py](test_v2.py) | Integration suite for a separate empty disposable server |
+| [V2_TEST_RESULTS.json](V2_TEST_RESULTS.json) | Eleven passing integration groups |
+| [V2_UI_ACCEPTANCE.md](V2_UI_ACCEPTANCE.md) | Actual browser acceptance results |
+| v2_dashboard.jpg, v2_checkout.jpg, v2_stock_operations.jpg, v2_history.jpg | Genuine captures of the synthetic test instance |
+
+The updated course report retains the original database experiment and adds a V2 appendix. V2 was verified on a separate local test instance; installing it on an existing working database still requires the backup and migration steps in the setup guide.
+
+![V2 dashboard](v2_dashboard.jpg)

@@ -1,0 +1,16 @@
+{
+  "server": "MySQL 8.0.46 isolated disposable instance",
+  "passed": [
+    "Existing data preserved and opening ledger reconciles",
+    "Restock reverses cost; discarded return retains cost; gross profit 9.20",
+    "Failed multi-product sale rolls back stock, receipt and ledger",
+    "Successful sales/restocks are classified; discard return does not inflate stock",
+    "Disposal validates expiry, quantity and duplicate reference atomically",
+    "Concurrent disposal commits once without negative stock",
+    "Signed corrections enforce original batch capacity",
+    "Price changes are audited; historic sale price and batch cost protected",
+    "Reorder recommendations and all ledger balances reconcile",
+    "Cashier may checkout but cannot change prices, audit or edit stock directly",
+    "Manager inherits checkout and reporting but cannot delete history"
+  ]
+}

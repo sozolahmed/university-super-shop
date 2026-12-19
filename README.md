@@ -23,6 +23,7 @@ This is a database course project using synthetic demonstration data. MySQL Work
 | [`demo.sql`](demo.sql) | Sale and return demonstration |
 | [`performance.sql`](performance.sql) | Repeatable query-plan comparison |
 | [`University_Super_Shop_Report_With_Screenshots.docx`](University_Super_Shop_Report_With_Screenshots.docx) | Editable course report with Workbench screenshots |
+| [`University_Super_Shop_Report_With_Screenshots.pdf`](University_Super_Shop_Report_With_Screenshots.pdf) | Print-ready course report |
 | [`Super_Shop_ERD.png`](Super_Shop_ERD.png) | Entity relationship diagram |
 | `report_image*.png` | Original images extracted from the supplied report |
 | [`MySQL_Verification_Results.txt`](MySQL_Verification_Results.txt) | Recorded MySQL 8.0.46 performance results |
@@ -62,3 +63,5 @@ Download the DOCX to view **University Super Shop Inventory and Sales Management
 - **University:** Nanjing University of Information Science and Technology
 
 Both student IDs are included on the report cover. The submission date remains blank for completion before submission.
+
+The report cover includes the repository link: https://github.com/sozolahmed/university-super-shop. The PDF is suitable for printing or electronic submission.
